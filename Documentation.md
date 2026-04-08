@@ -1,0 +1,54 @@
+<h1>Documentation for the setup of <b>MIRO-E</b> robot as a <i>helper companion</i> for <i>visually impared people</i>.</h1>
+
+Run the following commands in seperate terminals for iniiating the process:-
+	
+	```bash
+	roscore
+	roslaunch video_stream_opencv camera.launch \
+	video_stream_provider:=0 \
+	camera_name:=miro \
+	fps:=30 \
+	width:=640 \
+	height:=480
+	python3 user_recognition.py
+	```
+
+This starts the installed ROS which will act as the brain of the simulation. Then we start the webcam (spoofing the video input so that instead of the video feed from the robot's eye cameras, we can use our webcam) for testing purpose.
+<b>P.S</b>: The width & height of the video from the webcam has to be decreased to the optimum point where the computational load requirement is balanced with the resulting quality of the prediction!
+Finally running the python script results in the frames from the video stream being processed and the model, <b>InsightFace</b> used to recognize whether the user is in the fov of the robot or not.
+
+<h2>Setting up the communication between the laptop and Miro</h2>
+
+<b>Step-1</b> Connect Miro with the MIROapp through bluetooth and carry out the following tasks:
+	- Input the SSID and Password for the WiFi connection.
+	- Setup a static IP
+	- Restart the on-board computer and verify whether the showcased `IP Address`, the `Bridge` and the `ROS_MASTER_IP` is @ the correct IP.
+
+<b>Step-2</b> Update the `~/.bashrc` file with the following commands:
+	
+	```bash
+	# The IP of your laptop (Find using 'hostname -I')
+	export ROS_IP=[YOUR_LAPTOP_IP]
+
+	# The IP of the MIRO-E robot
+	export ROS_MASTER_URI=http://[MIRO_IP]:11311
+
+	# The name of the robot (usually 'miro')
+	export MIRO_ROBOT_NAME=miro
+	```
+
+<b>Update the Shell</b> `source ~/.bashrc`
+
+<i>There might be a need to manually make some changes if the handshake fails;</i> since, the `ROS_MASTER_IP=localhost` parameter might cause issues with proper IP assignment!
+
+Run the following commands:
+
+	```bash
+	unset ROS_MASTER_IP
+	export ROS_IP=[YOUR_LAPTOP_IP]
+	export ROS_MASTER_URI=http://[MIRO_IP]:11311
+	```
+
+<b>Step-3</b> Check whether MIRO's ROS master is reachable on the network layer by running the command `nc -zv 172.20.10.14 11311`
+
+If the command returns <b>success</b>: by running `rostopic list` we are now able to see all the available topics of MIRO that we can subscribe to!
