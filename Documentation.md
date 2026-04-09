@@ -60,3 +60,5 @@ Run the following commands:
 <b>Step-3</b> Check whether MIRO's ROS master is reachable on the network layer by running the command `nc -zv 172.20.10.14 11311`
 
 If the command returns <b>success</b>: by running `rostopic list` we are now able to see all the available topics of MIRO that we can subscribe to!
+
+Created a `requirements.txt` file using the command `pip freeze > requirements.txt`
