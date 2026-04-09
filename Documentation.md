@@ -1,5 +1,13 @@
 <h1>Documentation for the setup of <b>MIRO-E</b> robot as a <i>helper companion</i> for <i>visually impared people</i>.</h1>
 
+The <b>python</b> version used is <b>3.8.12</b> which is managed by <i>pyenv</i>All the python packages are installed in the virtual environment `.venv` for the sake of modularity!
+
+The following dependencies are required to be installed:
+	```python
+	pip3 install insightface onnxruntime opencv-python dlib face_recognition opencv-python numpy pyyaml rospkg ultralytics
+	```
+*dlib.bin requires cmake*
+
 Run the following commands in seperate terminals for iniiating the process:-
 	
 	```bash
