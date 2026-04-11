@@ -64,7 +64,7 @@ If the command returns <b>success</b>: by running `rostopic list` we are now abl
 
 Created a `requirements.txt` file using the command `pip freeze > requirements.txt`
 
-<h2>Setting up the Audio Hnadler</h2>
+<h2>Setting up the Audio Handler</h2>
 
 Using google's text-to-speech library `gTTS` at the moment but will shift over to in-house alternatives!
 
