@@ -4,9 +4,10 @@ The <b>python</b> version used is <b>3.8.12</b> which is managed by <i>pyenv</i>
 
 The following dependencies are required to be installed:
 	```python
-	pip3 install insightface onnxruntime opencv-python dlib face_recognition opencv-python numpy pyyaml rospkg ultralytics
+	pip3 install insightface onnxruntime opencv-python dlib face_recognition opencv-python numpy pyyaml rospkg ultralytics gTTS pydub
 	```
-*dlib.bin requires cmake*
+`dlib.bin` requires `cmake`
+`pydub` uses `ffmpeg` for <b>audio processing</b>
 
 Run the following commands in seperate terminals for iniiating the process:-
 	
@@ -45,7 +46,7 @@ Finally running the python script results in the frames from the video stream be
 	export MIRO_ROBOT_NAME=miro
 	```
 
-<b>Update the Shell</b> `source ~/.bashrc`
+Update the Shell `source ~/.bashrc`
 
 <i>There might be a need to manually make some changes if the handshake fails;</i> since, the `ROS_MASTER_IP=localhost` parameter might cause issues with proper IP assignment!
 
@@ -62,3 +63,11 @@ Run the following commands:
 If the command returns <b>success</b>: by running `rostopic list` we are now able to see all the available topics of MIRO that we can subscribe to!
 
 Created a `requirements.txt` file using the command `pip freeze > requirements.txt`
+
+<h2>Setting up the Audio Hnadler</h2>
+
+Using google's text-to-speech library `gTTS` at the moment but will shift over to in-house alternatives!
+
+We cannot upload the whole audio file at once to MIRO otherwise it's internal buffer will overflow causing audio to cut out or get distorted. To fix this we use `rospy.sleep(0.1)` in the <i>audio stream</i>.
+
+*`Int16MultiArray` is sensitive to the `dtype`. Thus, we use `np.frombuffer(chunk, dtype=np.int16)` to ensure that the raw data from the WAV file is interpreted correctly as signed 16-bit integers.*
