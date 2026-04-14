@@ -33,6 +33,8 @@ Finally running the python script results in the frames from the video stream be
 	- Setup a static IP
 	- Restart the on-board computer and verify whether the showcased `IP Address`, the `Bridge` and the `ROS_MASTER_IP` is @ the correct IP.
 
+*You can also use the command `sudo arp-scan -l` to confirm whether the workstation and the robot are on the same network!*
+
 <b>Step-2</b> Update the `~/.bashrc` file with the following commands:
 	
 	```bash
@@ -61,6 +63,9 @@ Run the following commands:
 <b>Step-3</b> Check whether MIRO's ROS master is reachable on the network layer by running the command `nc -zv 172.20.10.14 11311`
 
 If the command returns <b>success</b>: by running `rostopic list` we are now able to see all the available topics of MIRO that we can subscribe to!
+
+*Use the command `rosrun rqt_image_view rqt_image_view` to view the video feed reaching the workstation from the robot's cameras.*
+<b>Make sure to run the commands in a new terminal (outside the venv environment</b>
 
 Created a `requirements.txt` file using the command `pip freeze > requirements.txt`
 

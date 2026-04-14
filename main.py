@@ -3,7 +3,7 @@ import rospy
 import cv2
 import numpy as np
 from sensor_msgs.msg import CompressedImage
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from std_msgs.msg import Int16MultiArray  # For audio streaming
 
 # Import custom modules
@@ -27,7 +27,7 @@ class MiroBrain:
         self.target_id = None 
 
         # 3. ROS Publishers/Subscribers
-        self.vel_pub = rospy.Publisher('/miro/control/cmd_vel', Twist, queue_size=1)
+        self.vel_pub = rospy.Publisher('/miro/control/cmd_vel', TwistStamped, queue_size=1)
         self.audio_pub = rospy.Publisher('/miro/control/stream', Int16MultiArray, queue_size=10)
         
         self.image_sub = rospy.Subscriber("/miro/sensors/caml/compressed", 
@@ -72,7 +72,7 @@ class MiroBrain:
 
                 if arrived:
                     self.state = "ARRIVED"
-                    self.vel_pub.publish(Twist()) # Force Stop
+                    self.vel_pub.publish(TwistStamped()) # Force Stop
                     self.trigger_greeting()
             else:
                 rospy.logwarn("Target Lost. Re-searching...")

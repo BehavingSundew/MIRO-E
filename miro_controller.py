@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import rospy
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from sensor_msgs.msg import Range
 
 class MiroController:
@@ -24,21 +24,22 @@ class MiroController:
         self.current_range = msg.range
 
     def calculate_velocity(self, target_bbox, frame_width):
-        vel_msg = Twist()
+        # 1. Create a TwistStamped message
+        vel_msg = TwistStamped()
         
-        # 1. Heading (Angular Velocity) - Keep user centered
+        # 2. Add the Header (This is what the robot is looking for)
+        vel_msg.header.stamp = rospy.Time.now()
+        vel_msg.header.frame_id = "miro_base" # Or "base_link"
+
+        # 3. Heading (Angular)
         center_x = (target_bbox[0] + target_bbox[2]) / 2
         error_x = center_x - (frame_width / 2)
-        vel_msg.angular.z = -error_x * self.KP_ANGULAR
+        vel_msg.twist.angular.z = -error_x * self.KP_ANGULAR
 
-        # 2. Distance (Linear Velocity) - Use Sonar
-        rospy.loginfo_throttle(1, f"Sonar Range: {self.current_range:.2f}m")
-        
+        # 4. Distance (Linear)
         if self.current_range > self.STOP_THRESHOLD:
-            # If the user is far, move forward
-            vel_msg.linear.x = self.MAX_LINEAR
+            vel_msg.twist.linear.x = self.MAX_LINEAR
         else:
-            # If closer than 35cm, STOP and Signal Main Script
-            vel_msg.linear.x = 0.0
+            vel_msg.twist.linear.x = 0.0
             
         return vel_msg, (self.current_range <= self.STOP_THRESHOLD)
